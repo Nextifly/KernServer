@@ -1,0 +1,72 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./database.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                Int      @id @default(autoincrement())
+  login             String   @unique
+  password          String   
+}
+
+model DigitalCore {
+  id                Int      @id @default(autoincrement())
+  
+  // --- 4. БЛОК «ОБЩИЕ ДАННЫЕ» --- 
+  coreId            String   @unique // ID керна (напр. CORE-001)
+  field             String   // Месторождение
+  well              String   // Скважина
+  depth             Float    // Глубина
+  depthFrom         Float    // Интервал глубины от, м
+  depthTo           Float    // Интервал глубины до, м
+  formation         String   // Пласт / горизонт
+  rockType          String   // Тип породы
+  samplingDate      DateTime // Дата отбора
+
+  // --- 5. БЛОК «ГЕОМЕТРИЯ И МАССА» --- [cite: 6]
+  length            Float    // Длина керна, мм
+  diameter          Float    // Диаметр керна, мм
+  dryMass           Float    // Сухая масса керна, г
+  volume            Float    // Объём керна, см³ (вручную или расчет V = π * (D/2)² * L)
+  grainDensity      Float    // Плотность зерен, г/см³
+  bulkDensity       Float    // Объёмная плотность, г/см³ (авторасчет)
+
+  // --- 6. БЛОК «МИНЕРАЛОГИЯ» --- [cite: 12]
+  quartz            Float    // Кварц, %
+  feldspar          Float    // Полевые шпаты, %
+  clay              Float    // Глины, %
+  carbonates        Float    // Карбонаты, %
+  gypsum            Float    // Гипс, %
+  otherSulfates     Float    // Сульфаты прочие, %
+  organicMatter     Float    // Органическое вещество, %
+  coalyMatter       Float    // Углистое вещество, %
+  uranium           Float    // Уран, мг/кг
+  others            Float    // Прочее, %
+  carbonateType     String @default("CaCO3")  // Тип карбонатности, CO2 или CaCO3
+
+  // --- 7. БЛОК «ТЕКСТУРНЫЕ ПАРАМЕТРЫ» --- [cite: 17]
+  grainSizeD50      Float    // Средний размер зерна d50, мм
+  fineFraction      Float    // Мелкая фракция, %
+  sorting           String   // Сортировка (Очень хорошая / Хорошая / и т.д.)
+  cementation       String   // Цементация (Слабая / Сильная / и т.д.)
+  cementType        String   // Тип цемента (Карбонатный / Глинистый / и т.д.)
+  fracturing        String   // Трещиноватость (0 - нет / 1 - микро / и т.д.)
+
+  // --- 8-9. КАРТОЧКИ ПОРИСТОСТИ И ПРОНИЦАЕМОСТИ --- 
+  porosityLab       Float?   // Лабораторная пористость (факт), %
+  porosityCalc      Float?   // Расчётная пористость
+  porosityAi        Float?   // AI-прогноз пористости
+  porosityAccepted  Float?   // Принятая пористость
+
+  permeabilityLab   Float?   // Лабораторная проницаемость (факт), mD
+  permeabilityCalc  Float?   // Расчётная проницаемость
+  permeabilityAi    Float?   // AI-прогноз проницаемости
+  permeabilityAccepted Float? // Принятая проницаемость
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
