@@ -70,3 +70,63 @@ model DigitalCore {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 }
+
+model Experiment {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // --- БЛОК 1: ОБЩИЕ ДАННЫЕ ---
+  experimentId      String   @unique // Напр. EXP-001
+  experimentDate    String?          // Дата проведения
+  experimentName    String?          // Название
+  experimentComment String?          // Комментарий
+
+  // --- БЛОК 2: ХАРАКТЕРИСТИКИ КЕРНА (Подтягиваются из модуля 1) ---
+  coreId            String   // ID керна (внешний ключ или просто ссылка)
+  field             String?  // Месторождение
+  well              String?  // Скважина
+  depth             Float?   // Глубина
+  depthFrom         Float?   // Интервал глубины от
+  depthTo           Float?   // Интервал глубины до
+  formation         String?  // Пласт / горизонт
+  rockType          String?  // Тип породы
+  uranaium          Float?   // Содержание урана в керне (мг/кг)
+  carbonates        Float?   // Карбонаты (%)
+  carbonateType     String?  // Тип карбонатности
+  clay              Float?   // Глины (%)
+  gypsum            Float?   // Гипс (%)
+  otherSulfates     Float?   // Сульфаты прочие
+  fineFraction      Float?   // Мелкая фракция (%)
+  grainSizeD50      Float?   // Размер зерна d50 (мм)
+  
+  // Расчетные поля из физической модели
+  calcPorosity      Float?   // Пористость для модели (%)
+  calcPermeability  Float?   // Проницаемость для модели (mD)
+
+  // --- БЛОК 3: ПАРАМЕТРЫ ВЫЩЕЛАЧИВАЮЩЕГО РАСТВОРА ---
+  sampleMassG       Float?   // Масса керна / навески (г)
+  acidType          String?  @default("H2SO4")
+  acidConcentrationGL Float? // Концентрация кислоты (г/л)
+  solutionVolumeML  Float?   // Объем раствора (мл)
+  liquidSolidRatioLKg Float? // Ж:Т (L:S)
+  temperatureC      Float?   // Температура (°C)
+  reactionTimeMin   Int?     // Время реакции (мин)
+
+  // --- БЛОК 4: ПАВ / РЕАГЕНТНАЯ ОБРАБОТКА ---
+  pavUsed           String?  @default("Нет")
+  pavRecipe         String?  // ПАВ / рецепт состава
+  pavPctOfSolution  Float?   // Содержание ПАВ в растворе (%)
+
+  // --- БЛОК 5: ПРОГНОЗНЫЕ РЕЗУЛЬТАТЫ (AI) ---
+  predUSolutionMgL  Float?   // U в растворе (мг/л)
+  predUMassMg       Float?   // U перешло в раствор (мг)
+  predRecoveryPct   Float?   // Извлечение U (%)
+  predUResidualMg   Float?   // Остаток U в керне (мг)
+  predAcidLossCarb  Float?   // Потери H2SO4 на карбонаты (г)
+  predActiveAcidG   Float?   // Активная H2SO4 (г)
+  predEffAcidGL     Float?   // Эффективная концентрация H2SO4 (г/л)
+  predSpecificAcidKg Float?  // Удельный расход H2SO4 (кг)
+  predColmatation   String?  // Риск кольматации
+  predConfidence    Float?   // Уверенность прогноза
+}
