@@ -81,6 +81,7 @@ model Experiment {
   experimentDate    String?          // Дата проведения
   experimentName    String?          // Название
   experimentComment String?          // Комментарий
+  experimentType    String           // Тип эксперимента
 
   // --- БЛОК 2: ХАРАКТЕРИСТИКИ КЕРНА (Подтягиваются из модуля 1) ---
   coreId            String   // ID керна (внешний ключ или просто ссылка)
@@ -129,4 +130,23 @@ model Experiment {
   predSpecificAcidKg Float?  // Удельный расход H2SO4 (кг)
   predColmatation   String?  // Риск кольматации
   predConfidence    Float?   // Уверенность прогноза
+
+  // --- БЛОК 6: Хим. состав
+  actualOutputPh                Float? @default(0)
+  actualOutputEhMv              Float? @default(0)
+  actualFe2MgL                  Float? @default(0)
+  actualFe3MgL                  Float? @default(0)
+  actualSulfateMgL              Float? @default(0)
+  actualCalciumMgL              Float? @default(0)
+  actualMagnesiumMgL            Float? @default(0)
+  actualAluminumMgL             Float? @default(0)
+  actualMechanicalImpuritiesMgL Float? @default(0)
+  actualDryResidueMgL           Float? @default(0)
+  actualOutputUMgL   Float? @default(0)
+actualOutputUMg     Float? @default(0)
+actualRecoveryPct   Float? @default(0)
+actualResidueUMg    Float? @default(0)
+actualLabExecutor   String?
+actualLabCheckDate  String?
+  
 }

@@ -28,6 +28,10 @@ export class KernService {
 		return this.prismaService.digitalCore.findMany()
 	}
 
+	async deleteKern(id: string) {
+		return this.prismaService.digitalCore.delete({where: {coreId: id}})
+	}
+
 	async createKern(dto: DigitalCoreDto) {
 		try {
 			// 3. Сохранение в БД
@@ -52,4 +56,22 @@ export class KernService {
 			)
 		}
 	}
+
+	async updateKern(dto: DigitalCoreDto, id: string) {
+			try {
+				// 3. Сохранение в БД
+				return await this.prismaService.digitalCore.update({
+					where: {
+						coreId: id
+					},
+					data: {
+						...dto,
+					},
+				})
+			} catch (error: any) {
+				throw new InternalServerErrorException(
+					'Ошибка при обновлении записи в базе данных',
+				)
+			}
+		}
 }

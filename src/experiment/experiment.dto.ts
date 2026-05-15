@@ -18,6 +18,10 @@ export class CreateExperimentDto {
   @IsOptional()
   experimentComment?: string;
 
+  @IsString()
+  @IsOptional()
+  experimentType!: string;
+
   // --- БЛОК 2: ХАРАКТЕРИСТИКИ КЕРНА ---
   @IsString()
   @IsNotEmpty()

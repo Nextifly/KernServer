@@ -106,4 +106,66 @@ export class DigitalCoreDto {
 
   @IsString()
 	fracturing!: string
+
+	// --- Прогнозные результаты
+	@IsNumber()
+	predUSolutionMgL?: number
+
+	@IsNumber()
+  predUMassMg?: number
+
+	@IsNumber()
+  predRecoveryPct?: number
+
+	@IsNumber()
+  predUResidualMg?: number
+
+	@IsNumber()
+  predAcidLossCarb?: number
+
+	@IsNumber()
+  predActiveAcidG?: number
+
+	@IsNumber()
+  predEffAcidGL?: number
+
+	@IsNumber()
+  predSpecificAcidKg?: number
+
+	@IsNumber()
+  predColmatation?: number
+
+	@IsNumber()
+  predConfidence?: number
+
+	// --- Хим. состав
+	@IsNumber()
+	actualOutputPh?: number
+
+	@IsNumber()
+  actualOutputEhMv?: number
+
+	@IsNumber()
+  actualFe2MgL?: number
+
+	@IsNumber()
+  actualFe3MgL?: number
+
+	@IsNumber()
+  actualSulfateMgL?: number
+
+	@IsNumber()
+  actualCalciumMgL?: number
+
+	@IsNumber()
+  actualMagnesiumMgL?: number
+
+	@IsNumber()
+  actualAluminumMgL?: number
+
+	@IsNumber()
+  actualMechanicalImpuritiesMgL?: number
+
+	@IsNumber()
+  actualDryResidueMgL?: number
 }

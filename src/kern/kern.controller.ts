@@ -20,10 +20,23 @@ export class KernController {
 		return this.kernService.getKernAll()
 	}
 
+	@Get('/delete-kern/:id')
+	@HttpCode(200)
+	deleteKern(@Param('id') id: string) {
+		return this.kernService.deleteKern(id)
+	}
+
 	@Post('/create-kern')
 	@HttpCode(201)
 	@ApiBody({ type: DigitalCoreDto })
 	async createUser(@Body() dto: DigitalCoreDto) {
 		return await this.kernService.createKern(dto)
 	}
+
+		@Post('/update-kern/:id')
+		@HttpCode(200)
+		@ApiBody({ type: DigitalCoreDto })
+		async updateExperiment(@Param("id") id: string, @Body() dto: DigitalCoreDto) {
+			return await this.kernService.updateKern(dto, id)
+		}
 }
